@@ -1,0 +1,24 @@
+# Netlify: Git yoki `npx netlify-cli deploy --build --prod` bilan joylanganda shu sozlamalar ishlaydi.
+# DIQQAT: admin (/admin) Netlify Functions va Netlify Blobs bilan ishlaydi — dist papkasini
+# Netlify Drop'ga qo'lda tashlaganda funksiyalar joylanmaydi, sayt ochiladi, lekin admin saqlay olmaydi.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Nomi xeshlangan fayllar (JS, CSS) — uzoq kesh; index.html — har doim yangi.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

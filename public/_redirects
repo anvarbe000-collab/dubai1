@@ -1,0 +1,3 @@
+# Sayt bitta sahifadan iborat: noma'lum manzil ham shu sahifani ochadi (404 chiqmaydi).
+/api/*  /.netlify/functions/:splat  200
+/*  /index.html  200
